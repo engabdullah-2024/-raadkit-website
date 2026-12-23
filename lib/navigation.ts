@@ -1,0 +1,34 @@
+import { site } from '@/lib/site';
+
+export const mainNav = [
+  { href: '/docs', label: 'Docs' },
+  { href: '/results', label: 'Results' },
+  { href: '/about', label: 'About' },
+] as const;
+
+export const footerNav = [
+  {
+    title: 'Use it',
+    links: [
+      { href: '/#install', label: 'Install' },
+      { href: '/docs#first-test', label: 'Your first test' },
+      { href: '/docs', label: 'Docs' },
+    ],
+  },
+  {
+    title: 'Learn more',
+    links: [
+      { href: '/#demo', label: 'Try the bug' },
+      { href: '/results', label: 'Results' },
+      { href: '/about', label: 'About' },
+    ],
+  },
+  {
+    title: 'Open source',
+    links: [
+      { href: site.repo, label: 'Source code' },
+      { href: site.issues, label: 'Report a problem' },
+      { href: `${site.repo}/blob/main/LICENSE`, label: 'License' },
+    ],
+  },
+] as const;

@@ -1,0 +1,15 @@
+export const site = {
+  name: 'RaadKit',
+  url: 'https://raadkit.engabdalla.dev',
+  description:
+    'RaadKit loses the reply, retries the order and counts what your app really saved. Free and open source, for Claude Code.',
+  repo: 'https://github.com/engabdullah-2024/raadkit',
+  issues: 'https://github.com/engabdullah-2024/raadkit/issues',
+  author: { name: 'Eng Abdalla Ali', url: 'https://engabdalla.dev' },
+  version: '0.1.0',
+} as const;
+
+export const installCommands = [
+  '/plugin marketplace add engabdullah-2024/raadkit',
+  '/plugin install raadkit@raadkit-marketplace',
+] as const;

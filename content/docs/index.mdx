@@ -1,0 +1,111 @@
+---
+title: Test your first form.
+description: Install RaadKit, point it at a form in your own project, and see what your app really saves.
+---
+
+## Install [#install]
+
+You need Claude Code, Node.js 22.13 or later, and Chrome or Edge. Inside Claude Code, run:
+
+```
+/plugin marketplace add engabdullah-2024/raadkit
+/plugin install raadkit@raadkit-marketplace
+```
+
+Start a new session, then type `/mcp`. If raadkit is connected, you're ready.
+
+## Your first test [#first-test]
+
+Open Claude Code in your project and start your app with test data. Then ask in your own words:
+
+```
+/raadkit:simulate Test my sign-up form at http://localhost:3000.
+It uses only test data. Run all four scenarios.
+```
+
+Claude reads your code to find the form, the request it sends, and a way to count saved records. RaadKit then runs each scenario three times in a real browser.
+
+> **Before you say it's test data, check.** Look in your `.env` file. If the database or payment keys are live, the test will create real records in them.
+
+## Read the result [#read-results]
+
+| You see | It means |
+| --- | --- |
+| <Badge variant="pass">PASS</Badge> | Your app stored the right number of records in this situation. |
+| <Badge variant="dark">FAIL</Badge> | It stored too many or too few. The report shows each request. |
+| <Badge>BLOCKED</Badge> | The form didn't work even without trouble, so nothing was decided. Fix that first. |
+| <Badge>UNVERIFIED</Badge> | The test couldn't reach an answer. This is not a pass. |
+
+Every run saves a report in a `.raadkit` folder in your project. Git ignores it.
+
+## The four scenarios [#scenarios]
+
+| Name | What happens | What it tells you |
+| --- | --- | --- |
+| `lost-response` | The server saves, but the reply never arrives. The customer tries again. | Does a retry save it twice? |
+| `lost-request` | The request never reaches the server. The customer tries again. | Can they recover? |
+| `double-submit` | The customer double-clicks the button. | Is it saved once? |
+| `reload-and-retry` | The reply is lost. The customer reloads the page and submits again. | Does your protection survive a reload? |
+
+## Fix it properly [#fix]
+
+```
+/raadkit:why Find the cause and fix it with the smallest change.
+Restart the server and run all four scenarios again.
+```
+
+A good fix has two halves. Your page gives each order its own key and keeps it until the order succeeds. Your server stores that key under a unique rule, so the same key can never save twice.
+
+If the customer changes the order after an error, make a new key. Otherwise their change can be lost.
+
+## Get a report [#prove]
+
+```
+/raadkit:prove Check these requirements:
+1. One order is saved per checkout, even after a retry.
+2. The project builds.
+```
+
+Each requirement gets its own answer with the evidence behind it. If RaadKit has no way to test one, the report says so.
+
+## Pages with a login [#passwords]
+
+Never type a password in the chat. Put a test password in a variable that starts with `RAADKIT_`, then start Claude Code from the same window. On Windows:
+
+```
+$env:RAADKIT_TEST_PASSWORD="your-test-password"; claude
+```
+
+On macOS and Linux:
+
+```
+RAADKIT_TEST_PASSWORD="your-test-password" claude
+```
+
+## When something breaks [#problems]
+
+### BASELINE_MISMATCH
+
+Your form didn't save what was expected, even with no trouble added. Submit it by hand once. If it works, check how records are being counted.
+
+### FAULT_NOT_TRIGGERED
+
+RaadKit never saw the request it was meant to disturb. Check the request's address in your code.
+
+### BROWSER_MISSING
+
+Install Chrome or Edge, then run the test again.
+
+### TARGET_NOT_LOOPBACK
+
+RaadKit only tests apps on your own computer. Use an address such as `http://localhost:3000`.
+
+## What it can't do [#limits]
+
+It doesn't test live or staging websites, and there is no setting to change that.
+
+Your app needs an address that returns saved records, and the form must send its data without reloading the whole page.
+
+It doesn't test many customers ordering at the same moment, and it can't see emails or messages your server sends.
+
+Nobody has measured yet whether RaadKit improves Claude's work overall. When we have numbers, good or bad, they will be on the results page.

@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #0a0a0b;
+  --color-paper: #fafafa;
+  --color-lime: #c4f82a;
+  --color-surface: #f4f4f5;
+  --color-line: #e4e4e7;
+  --color-mist: #d4d4d8;
+  --color-gray: #a1a1aa;
+  --color-muted: #52525b;
+  --color-soft: #3f3f46;
+  --font-sans: var(--font-geist), 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+  body { background: var(--color-white); color: var(--color-ink); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@utility wrap { margin-inline: auto; max-width: 1280px; padding-inline: clamp(20px, 3.2vw, 40px); }
+@utility gap-section { padding-bottom: clamp(88px, 10vw, 144px); }
+@utility hero-top { padding-top: clamp(48px, 6.5vw, 88px); }
+@utility heading-1 { font-size: clamp(42px, 6.6vw, 88px); line-height: 1; letter-spacing: -0.05em; font-weight: 600; text-wrap: balance; }
+@utility heading-2 { font-size: clamp(30px, 3.7vw, 48px); line-height: 1.06; letter-spacing: -0.042em; font-weight: 600; text-wrap: balance; }
+@utility lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--color-muted); text-wrap: pretty; }
+@utility link { text-decoration: underline; text-decoration-color: var(--color-gray); text-underline-offset: 4px; &:hover { text-decoration-color: var(--color-ink); } }
+@utility stage { background: var(--color-ink); color: var(--color-paper); border-radius: 22px; box-shadow: 0 40px 80px -48px rgb(10 10 11 / 0.55); padding: clamp(22px, 3.6vw, 48px); & :focus-visible { outline-color: var(--color-paper); } }
+
+/* A thin line appears under the header once the page has scrolled. */
+@supports (animation-timeline: scroll()) {
+  .header-line { animation: header-line linear both; animation-timeline: scroll(); animation-range: 0 60px; }
+}
+@keyframes header-line { from { border-color: transparent; } to { border-color: var(--color-line); } }
+
+/* Docs text, written in content/docs */
+@layer components {
+  .prose-docs {
+    & h2 { margin: 76px 0 14px; font-size: 30px; line-height: 1.15; letter-spacing: -0.035em; font-weight: 600; }
+    & h2:first-child { margin-top: 0; }
+    & pre + h2 { margin-top: 78px; }
+    & blockquote + h2, & div + h2 { margin-top: 60px; }
+    & h3 { margin: 26px 0 4px; font: 500 16px/1.5 var(--font-mono); }
+    & h2 + h3 { margin-top: 26px; }
+    & p { margin: 0 0 16px; max-width: 40em; color: var(--color-soft); text-wrap: pretty; }
+    & pre { margin: 0 0 18px; padding: 18px 22px; background: var(--color-surface); border-radius: 14px; font: 400 15px/1.75 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    & pre code { font-size: inherit; }
+    & code { font-family: var(--font-mono); font-size: 0.93em; color: var(--color-ink); }
+    & table + p { margin-top: 20px; }
+    & blockquote { box-sizing: content-box; max-width: 38em; padding-left: 20px; border-left: 3px solid var(--color-ink); }
+    & blockquote p { margin: 0; color: inherit; }
+    & blockquote strong { font-weight: 600; }
+  }
+}
