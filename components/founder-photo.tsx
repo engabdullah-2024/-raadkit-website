@@ -1,19 +1,19 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import Image from 'next/image';
+import { site } from '@/lib/site';
 
-const FILE = 'abdalla.jpg';
+const files = ['abdalla.webp', 'abdalla.jpg', 'abdalla.png'];
 
-/** Add a square photo as public/abdalla.jpg and it appears on the next build. */
+/** Add a square photo to public/ under one of the names above. Without one, nothing is shown. */
 export function FounderPhoto() {
-  const hasPhoto = existsSync(join(process.cwd(), 'public', FILE));
+  const file = files.find((name) => existsSync(join(process.cwd(), 'public', name)));
+  if (!file) return null;
   return (
-    <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[18px] bg-surface text-base text-muted">
-      {hasPhoto ? (
-        <Image src={`/${FILE}`} alt="Eng Abdalla Ali" fill sizes="(max-width: 800px) 100vw, 440px" className="object-cover" />
-      ) : (
-        'Photo of Abdalla'
-      )}
+    <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
+      <div className="relative aspect-square overflow-hidden rounded-[18px] bg-surface">
+        <Image src={`/${file}`} alt={`Portrait of ${site.author.name}`} fill sizes="(max-width: 520px) 100vw, 440px" className="object-cover object-top" />
+      </div>
     </div>
   );
 }

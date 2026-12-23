@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { FounderPhoto } from '@/components/founder-photo';
 import { Logo } from '@/components/logo';
 import { site } from '@/lib/site';
@@ -28,14 +29,19 @@ export default function AboutPage() {
       </section>
 
       <section className="wrap gap-section flex flex-wrap items-center gap-x-[clamp(40px,7vw,96px)] gap-y-10">
-        <div className="max-w-[440px] min-w-0 flex-[1_1_320px]">
-          <FounderPhoto />
-        </div>
+        <FounderPhoto />
         <div className="min-w-0 flex-[1.3_1_420px]">
           <h2 className="heading-2">{site.author.name}</h2>
           <p className="lead mt-[18px] max-w-[32em]">
-            I&apos;m a software engineer in Mogadishu, Somalia, and co-founder of TTMCHANGE. RaadKit is my open-source project, and I test
-            it on my own apps first.
+            I&apos;m a software engineer in Mogadishu, Somalia. I&apos;m co-founder and CTO of TTMCHANGE, and I study software engineering
+            at Hormuud University.
+          </p>
+          <p className="lead mt-4 max-w-[32em]">
+            RaadKit is my open-source project, and I test it on my own apps first. The first real bug it caught was in{' '}
+            <Link href="/results" className="link text-ink">
+              a form of mine
+            </Link>
+            .
           </p>
           <p className="lead mt-4 max-w-[32em]">Where connections are unreliable, a lost reply isn&apos;t a rare case. It&apos;s an ordinary day.</p>
           <p className="mt-5">
