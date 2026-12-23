@@ -24,6 +24,7 @@ export const footerNav = [
     links: [
       { href: '/#demo', label: 'Try the bug' },
       { href: '/results', label: 'Results' },
+      { href: '/#security', label: 'Security' },
       { href: '/about', label: 'About' },
     ],
   },
@@ -33,6 +34,7 @@ export const footerNav = [
       { href: site.repo, label: 'Source code' },
       { href: site.npm, label: 'npm package' },
       { href: site.issues, label: 'Report a problem' },
+      { href: site.security, label: 'Security policy' },
       { href: `${site.repo}/blob/main/LICENSE`, label: 'License' },
     ],
   },

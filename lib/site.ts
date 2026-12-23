@@ -6,6 +6,8 @@ export const site = {
   repo: 'https://github.com/engabdullah-2024/raadkit',
   issues: 'https://github.com/engabdullah-2024/raadkit/issues',
   npm: 'https://www.npmjs.com/package/raadkit',
+  socket: 'https://socket.dev/npm/package/raadkit',
+  security: 'https://github.com/engabdullah-2024/raadkit/blob/main/SECURITY.md',
   author: { name: 'Eng Abdalla Ali', url: 'https://engabdalla.dev' },
   version: '0.1.0',
 } as const;

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Dots } from '@/components/dots';
 import { CheckoutDemo } from '@/components/home/checkout-demo';
 import { CopyCommand } from '@/components/home/copy-command';
+import { SecurityReport } from '@/components/home/security-report';
 import { ThreeQuestions } from '@/components/home/three-questions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -101,6 +102,8 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      <SecurityReport />
 
       <section id="install" className="wrap pb-[clamp(56px,7vw,96px)] text-center">
         <h2 className="heading-2">Install it with one command.</h2>
