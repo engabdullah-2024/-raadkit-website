@@ -31,7 +31,7 @@ npm run build
 | Menu and footer links | `lib/navigation.ts` |
 | Web address, description, install commands | `lib/site.ts` |
 | Colors and text sizes | `app/globals.css` |
-| Your photo on About | add a square `public/abdalla.webp` (or `.jpg`, `.png`) |
+| Your photo on About | replace `app/about/abdalla.webp` with a square photo |
 
 ## Put it online
 
