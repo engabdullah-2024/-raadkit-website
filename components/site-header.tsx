@@ -17,7 +17,7 @@ export function SiteHeader() {
           <MainNav />
         </div>
         <div className="flex items-center gap-1.5">
-          <a href={site.repo} aria-label="RaadKit on GitHub" className="flex size-11 items-center justify-center rounded-[10px] text-soft hover:bg-surface hover:text-ink">
+          <a href={site.repo} aria-label="RaadKit on GitHub" className="hidden size-11 items-center justify-center rounded-[10px] text-soft hover:bg-surface hover:text-ink md:flex">
             <FaGithub aria-hidden="true" size={21} />
           </a>
           <Button asChild size="sm">

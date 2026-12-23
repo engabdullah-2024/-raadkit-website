@@ -5,14 +5,22 @@ description: Install RaadKit, point it at a form in your own project, and see wh
 
 ## Install [#install]
 
-You need Claude Code, Node.js 22.13 or later, and Chrome or Edge. Inside Claude Code, run:
+You need Claude Code, Node.js 22.13 or later, and Chrome or Edge. In your terminal, run:
+
+```
+npx raadkit setup
+```
+
+It saves a copy of your Claude Code settings, then installs the plugin. If you'd rather stay inside Claude Code, these two lines install the same thing:
 
 ```
 /plugin marketplace add engabdullah-2024/raadkit
 /plugin install raadkit@raadkit-marketplace
 ```
 
-Start a new session, then type `/mcp`. If raadkit is connected, you're ready.
+Start a new Claude Code session, then type `/mcp`. If raadkit is connected, you're ready.
+
+To see the bug first, without installing the plugin or using your own app, run `npx raadkit demo`.
 
 ## Your first test [#first-test]
 
@@ -83,6 +91,10 @@ RAADKIT_TEST_PASSWORD="your-test-password" claude
 ```
 
 ## When something breaks [#problems]
+
+### npx is blocked in PowerShell
+
+If Windows says that running scripts is disabled, type `npx.cmd` instead of `npx`.
 
 ### BASELINE_MISMATCH
 

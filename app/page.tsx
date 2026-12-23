@@ -7,7 +7,7 @@ import { ThreeQuestions } from '@/components/home/three-questions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHead } from '@/components/ui/table';
-import { installCommands } from '@/lib/site';
+import { pluginCommands, setupCommand } from '@/lib/site';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -103,14 +103,19 @@ export default function HomePage() {
       </section>
 
       <section id="install" className="wrap pb-[clamp(56px,7vw,96px)] text-center">
-        <h2 className="heading-2">Paste two lines into Claude Code.</h2>
+        <h2 className="heading-2">Install it with one command.</h2>
+        <p className="lead mt-[18px]">Run this in your terminal. It adds RaadKit to Claude Code.</p>
         <div className="mx-auto mt-[34px] max-w-[756px] rounded-[18px] bg-surface py-2.5 pr-3 pl-6 text-left">
-          {installCommands.map((command) => (
+          <CopyCommand command={setupCommand} />
+        </div>
+        <p className="mt-9">Already inside Claude Code? Paste these two lines instead.</p>
+        <div className="mx-auto mt-4 max-w-[756px] rounded-[18px] bg-surface py-2.5 pr-3 pl-6 text-left">
+          {pluginCommands.map((command) => (
             <CopyCommand key={command} command={command} />
           ))}
         </div>
         <p className="mx-auto mt-[22px] max-w-[40em] text-pretty text-muted">
-          Needs Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
+          Needs Claude Code, Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
         </p>
       </section>
     </main>

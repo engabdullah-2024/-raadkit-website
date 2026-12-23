@@ -40,6 +40,16 @@
 }
 @keyframes header-line { from { border-color: transparent; } to { border-color: var(--color-line); } }
 
+/* The phone menu slides in and out. */
+.sheet-overlay[data-state='open'] { animation: sheet-fade 0.2s ease-out; }
+.sheet-overlay[data-state='closed'] { animation: sheet-fade 0.16s ease-in reverse forwards; }
+.sheet-content[data-state='open'] { animation: sheet-slide 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.sheet-content[data-state='closed'] { animation: sheet-slide-out 0.18s ease-in forwards; }
+@keyframes sheet-fade { from { opacity: 0; } }
+@keyframes sheet-slide { from { transform: translateX(calc(100% + 8px)); } }
+@keyframes sheet-slide-out { to { transform: translateX(calc(100% + 8px)); } }
+@media (prefers-reduced-motion: reduce) { .sheet-overlay, .sheet-content { animation: none !important; } }
+
 /* Docs text, written in content/docs */
 @layer components {
   .prose-docs {

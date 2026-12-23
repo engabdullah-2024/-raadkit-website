@@ -6,6 +6,10 @@ export const mainNav = [
   { href: '/about', label: 'About' },
 ] as const;
 
+export function isCurrentPage(pathname: string, href: string) {
+  return pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+}
+
 export const footerNav = [
   {
     title: 'Use it',
@@ -27,6 +31,7 @@ export const footerNav = [
     title: 'Open source',
     links: [
       { href: site.repo, label: 'Source code' },
+      { href: site.npm, label: 'npm package' },
       { href: site.issues, label: 'Report a problem' },
       { href: `${site.repo}/blob/main/LICENSE`, label: 'License' },
     ],
