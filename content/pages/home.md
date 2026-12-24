@@ -1,6 +1,8 @@
-# RaadKit
+# Find the double order before your customer does
 
-A reply gets lost, someone taps the button again, and your app saves the order two times. RaadKit makes that happen on your computer, before it happens to a customer.
+RaadKit is a free plugin for Claude Code. It cuts the connection right after your app saves an order, tries again the way a customer would, and counts what got saved.
+
+Open source. Runs on your own computer, never on a live site.
 
 ## Install it with one command
 
@@ -17,11 +19,19 @@ Already inside Claude Code? Paste these two lines instead.
 /plugin install raadkit@raadkit-marketplace
 ```
 
-Needs Claude Code, Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
+Only curious? This shows the bug on a sample shop, without installing the plugin.
 
-## Turning off the button is not enough
+```
+npx raadkit demo
+```
 
-We ran four versions of one shop through four kinds of trouble. The numbers are orders the server kept after a single checkout.
+The plugin needs Claude Code, Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
+
+## Turning off the button won't save you
+
+It stops a double click. It does nothing when the reply gets lost. We tested four versions of the same shop, and only one kept a single order every time.
+
+The numbers are orders saved from one checkout.
 
 | Protection | Reply lost | Request lost | Double click | Reload, retry | Result |
 | --- | --- | --- | --- | --- | --- |
@@ -30,13 +40,17 @@ We ran four versions of one shop through four kinds of trouble. The numbers are 
 | Key in memory | 1 | 1 | 1 | 2 | Fail |
 | Key that survives a reload | 1 | 1 | 1 | 1 | Pass |
 
-## Ask Claude Code three things
+## Just ask Claude Code
+
+Type the question in your own words. RaadKit runs the test in a real browser, and Claude tells you what it found.
 
 - `/raadkit:simulate`: Breaks the connection on purpose and counts what was saved.
 - `/raadkit:why`: Changes one thing at a time until the cause is clear.
 - `/raadkit:prove`: Answers each requirement with evidence, or says nobody tested it.
 
-RaadKit's code decides, not the AI. If Claude claims a pass without a real run behind it, the claim is refused and it has to run the test or say it doesn't know.
+## Claude can't pass its own test
+
+AI is quick to say "done". So in RaadKit, Claude doesn't give the verdict. The code does. If Claude claims a pass with no real run behind it, the claim is refused, and it has to run the test or say it doesn't know.
 
 ## Security and transparency
 

@@ -1,1 +1,1 @@
-RaadKit. Order confirmed. Twice. See what your app really saved when a reply gets lost.
+RaadKit. Find the double order before your customer does. A free Claude Code plugin that tests your app when the connection fails.

@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHead } from '@/components/ui/table';
 import { questions } from '@/lib/facts';
 import { pageMetadata } from '@/lib/pages';
-import { pluginCommands, setupCommand } from '@/lib/site';
+import { demoCommand, pluginCommands, setupCommand } from '@/lib/site';
 
 export const metadata = pageMetadata('home');
 
@@ -26,13 +26,13 @@ export default function HomePage() {
   return (
     <main>
       <JsonLd page="home" />
-      <section className="wrap hero-top pb-[clamp(40px,4.6vw,60px)] text-center">
+      <section className="wrap hero-top pb-[clamp(30px,3.2vw,40px)] text-center">
         <h1 className="heading-1">
-          <span className="block">Order confirmed.</span> <span className="block">Twice.</span>
+          <span className="lg:block">Find the double order</span> <span className="lg:block">before your customer does.</span>
         </h1>
         <p className="lead mx-auto mt-[26px] max-w-[33em]">
-          A reply gets lost, someone taps the button again, and your app saves the order two times. RaadKit makes that happen on your
-          computer, before it happens to a customer.
+          RaadKit is a free plugin for Claude Code. It cuts the connection right after your app saves an order, tries again the way a
+          customer would, and counts what got saved.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <Button asChild>
@@ -42,16 +42,22 @@ export default function HomePage() {
             <Link href="/docs">Read the docs</Link>
           </Button>
         </div>
+        <p className="mt-5 text-base text-muted">Open source. Runs on your own computer, never on a live site.</p>
       </section>
 
       <section id="demo" aria-label="Try the bug" className="wrap gap-section">
+        <p className="mx-auto mb-7 max-w-[34em] text-center text-pretty text-soft">
+          Here&apos;s the bug. The shop saved the order, but the reply got lost, so the customer tried again. Pick a protection and see if it
+          helps.
+        </p>
         <CheckoutDemo />
       </section>
 
       <section className="wrap gap-section">
-        <h2 className="heading-2 max-w-[15em]">Turning off the button is not enough.</h2>
+        <h2 className="heading-2 max-w-[15em]">Turning off the button won&apos;t save you.</h2>
         <p className="lead mt-[18px] max-w-[36em]">
-          We ran four versions of one shop through four kinds of trouble. Each dot is an order the server kept after a single checkout.
+          It stops a double click. It does nothing when the reply gets lost. We tested four versions of the same shop, and only one kept a
+          single order every time. Each dot is an order saved from one checkout.
         </p>
         <p className="mt-[18px]">
           <Link href="/docs/duplicate-orders" className="link font-medium">
@@ -92,7 +98,10 @@ export default function HomePage() {
       </section>
 
       <section className="wrap gap-section">
-        <h2 className="heading-2">Ask Claude Code three things.</h2>
+        <h2 className="heading-2">Just ask Claude Code.</h2>
+        <p className="lead mt-[18px] max-w-[36em]">
+          Type the question in your own words. RaadKit runs the test in a real browser, and Claude tells you what it found.
+        </p>
         <ThreeQuestions />
       </section>
 
@@ -100,8 +109,8 @@ export default function HomePage() {
         <h2 className="heading-2 flex-[1_1_380px]">Claude can&apos;t pass its own test.</h2>
         <div className="min-w-0 flex-[1_1_440px]">
           <p className="lead max-w-[32em]">
-            RaadKit&apos;s code decides, not the AI. If Claude claims a pass without a real run behind it, the claim is refused and it has
-            to run the test or say it doesn&apos;t know.
+            AI is quick to say &quot;done&quot;. So in RaadKit, Claude doesn&apos;t give the verdict. The code does. If Claude claims a pass
+            with no real run behind it, the claim is refused, and it has to run the test or say it doesn&apos;t know.
           </p>
           <p className="mt-[18px]">
             <Link href="/results" className="link font-medium">
@@ -137,8 +146,12 @@ export default function HomePage() {
             <CopyCommand key={command} command={command} />
           ))}
         </div>
+        <p className="mt-9">Only curious? This shows the bug on a sample shop, without installing the plugin.</p>
+        <div className="mx-auto mt-4 max-w-[756px] rounded-[18px] bg-surface py-2.5 pr-3 pl-6 text-left">
+          <CopyCommand command={demoCommand} />
+        </div>
         <p className="mx-auto mt-[22px] max-w-[40em] text-pretty text-muted">
-          Needs Claude Code, Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
+          The plugin needs Claude Code, Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
         </p>
       </section>
     </main>

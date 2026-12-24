@@ -13,6 +13,9 @@ export const site = {
 /** Both ways install the same plugin. */
 export const setupCommand = 'npx raadkit setup';
 
+/** Shows the bug on a sample shop. Needs no plugin. */
+export const demoCommand = 'npx raadkit demo';
+
 export const pluginCommands = [
   '/plugin marketplace add engabdullah-2024/raadkit',
   '/plugin install raadkit@raadkit-marketplace',
