@@ -1,36 +1,18 @@
-import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import portrait from './abdalla.webp';
+import { JsonLd } from '@/components/json-ld';
 import { Logo } from '@/components/logo';
+import { promises, trail } from '@/lib/facts';
+import { pageMetadata } from '@/lib/pages';
 import { site } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'Raad is Somali for footprint. Who makes RaadKit, what he promises, and what comes next.',
-  alternates: { canonical: '/about' },
-};
-
-const promises = [
-  { title: "It says when it doesn't know", text: "A test that couldn't finish is reported as unfinished. It never counts as a pass." },
-  { title: 'It stays on your computer', text: 'No account, no tracking, no RaadKit server. What Claude reads still goes to your AI provider.' },
-  { title: "It won't touch a live site", text: 'It opens only apps running on your own machine, and there is no switch to change that.' },
-  { title: 'It is free and open', text: 'Read the code, change it, or use it at work, under the Apache-2.0 license.' },
-];
-
-/** The dots grow along the trail, as they do in the logo. A filled dot is done. */
-const trail = [
-  { size: 13, done: true, title: 'First release', text: 'Version 0.1.0, on npm since 24 December 2026.' },
-  { size: 17, done: false, title: 'More careful results', text: 'Version 0.1.1 catches duplicates that 0.1.0 could miss. Built and tested, and out next.' },
-  { size: 22, done: false, title: 'Slow connections', text: 'The reply arrives, but long after someone gave up waiting.' },
-  { size: 27, done: false, title: 'Being fully offline', text: 'The connection goes away in the middle of an order and comes back later.' },
-  { size: 33, done: false, title: 'Logins that expire', text: 'The session ends while the form is still open.' },
-  { size: 40, done: false, title: 'A fair measurement', text: 'Claude with and without RaadKit, published whatever it says.' },
-];
+export const metadata = pageMetadata('about');
 
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd page="about" />
       <section className="wrap hero-top gap-section text-center">
         <Logo size={108} className="inline align-baseline" />
         <h1 className="heading-1 mx-auto mt-[34px] max-w-[11em]">Raad is Somali for footprint.</h1>

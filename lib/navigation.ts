@@ -22,6 +22,7 @@ export const footerNav = [
   {
     title: 'Learn more',
     links: [
+      { href: '/docs/duplicate-orders', label: 'Stop duplicate orders' },
       { href: '/#demo', label: 'Try the bug' },
       { href: '/results', label: 'Results' },
       { href: '/#security', label: 'Security' },

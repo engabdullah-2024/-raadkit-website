@@ -1,0 +1,6 @@
+# For AI assistants: start at https://raadkit.engabdalla.dev/llms.txt
+# Every page also has a Markdown version, listed in https://raadkit.engabdalla.dev/sitemap.md
+User-agent: *
+Allow: /
+
+Sitemap: https://raadkit.engabdalla.dev/sitemap.xml

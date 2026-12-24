@@ -29,7 +29,11 @@ const securityHeaders = [
 const config = {
   reactStrictMode: true,
   poweredByHeader: false,
-  headers: async () => [{ source: '/:path*', headers: securityHeaders }],
+  headers: async () => [
+    { source: '/:path*', headers: securityHeaders },
+    // Tells AI agents where to find RaadKit's skills.
+    { source: '/', headers: [{ key: 'Link', value: '</.well-known/ard.json>; rel="ard"' }] },
+  ],
 };
 
 export default createMDX()(config);

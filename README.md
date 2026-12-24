@@ -23,11 +23,17 @@ npm run typecheck
 npm run build
 ```
 
+To check titles, links and the Markdown versions, run `npm start`, then `npm run check:pages` in a second terminal.
+
 ## Change it
 
 | To change | Edit |
 | --- | --- |
-| Docs text | `content/docs/index.mdx` |
+| Docs text | `content/docs` |
+| Page titles, descriptions and dates for search | `lib/pages.ts` |
+| Common questions, promises and roadmap | `lib/facts.ts` |
+| Markdown versions for AI agents | `content/pages` (docs pages make their own) |
+| Skills listed for AI agents | `app/.well-known/ard.json/route.ts` |
 | Menu and footer links | `lib/navigation.ts` |
 | Web address, description, install commands | `lib/site.ts` |
 | Colors and text sizes | `app/globals.css` |

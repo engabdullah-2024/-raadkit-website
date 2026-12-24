@@ -1,8 +1,6 @@
 export const site = {
   name: 'RaadKit',
   url: 'https://raadkit.engabdalla.dev',
-  description:
-    'RaadKit loses the reply, retries the order and counts what your app really saved. Free and open source, for Claude Code.',
   repo: 'https://github.com/engabdullah-2024/raadkit',
   issues: 'https://github.com/engabdullah-2024/raadkit/issues',
   npm: 'https://www.npmjs.com/package/raadkit',

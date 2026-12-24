@@ -12,10 +12,9 @@ const geistMono = localFont({ src: './fonts/geist-mono-latin.woff2', variable: '
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: 'RaadKit: see what your app really saved', template: '%s | RaadKit' },
-  description: site.description,
+  title: { default: site.name, template: '%s | RaadKit' },
   authors: [{ name: site.author.name, url: site.author.url }],
-  openGraph: { type: 'website', siteName: site.name, url: '/' },
+  openGraph: { type: 'website', siteName: site.name },
   twitter: { card: 'summary_large_image' },
 };
 

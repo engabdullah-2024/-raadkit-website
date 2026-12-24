@@ -1,15 +1,13 @@
-import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Dots } from '@/components/dots';
+import { JsonLd } from '@/components/json-ld';
 import { Arrow, BrowserEvent, Lanes, LostReply, ServerEvent, TraceFrame } from '@/components/trace';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHead } from '@/components/ui/table';
+import { pageMetadata } from '@/lib/pages';
 
-export const metadata: Metadata = {
-  title: 'Results',
-  description: 'The first real bug RaadKit found on Windows: a one-field form that saved the same name twice.',
-  alternates: { canonical: '/results' },
-};
+export const metadata = pageMetadata('results');
 
 const tests: { name: string; before: 1 | 2 }[] = [
   { name: 'The reply was lost', before: 2 },
@@ -54,6 +52,7 @@ function Note({ title, children }: { title: string; children: ReactNode }) {
 export default function ResultsPage() {
   return (
     <main>
+      <JsonLd page="results" />
       <section className="wrap hero-top pb-[clamp(40px,4.6vw,60px)] text-center">
         <h1 className="heading-1 mx-auto max-w-[11em]">The first bug was in a one-field form.</h1>
         <p className="lead mx-auto mt-[26px] max-w-[34em]">
@@ -107,6 +106,11 @@ export default function ResultsPage() {
             it would have looked finished.
           </p>
           <p>The fix was small: one key per save, kept in the browser until the save succeeds, and checked by the server.</p>
+          <p>
+            <Link href="/docs/duplicate-orders" className="link font-medium text-foreground">
+              See how to build that fix
+            </Link>
+          </p>
         </Note>
         <Note title="What it doesn't show">
           <p>This is one small app. It says nothing about how often RaadKit finds bugs in larger ones.</p>

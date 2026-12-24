@@ -1,0 +1,88 @@
+---
+title: How to stop duplicate orders.
+description: Give each order one key, keep it until the order succeeds, and let the database refuse a repeat. Here is the code, and the tests it passed.
+---
+
+## The short answer [#answer]
+
+Give every order one idempotency key: a unique label that your page creates and sends with the order. Keep the same key until the order succeeds, even if the page reloads. On the server, store the key under a unique rule, so a second copy can't be saved.
+
+Turning off the button is not enough. It stops double clicks and nothing else.
+
+## Why it happens [#cause]
+
+The server saves the order, but its reply gets lost on the way back. The customer sees an error and tries again. Your server receives a second order that looks new, so it saves that one too.
+
+Nothing crashed and no line of code is wrong by itself. That's why it is easy to miss in normal testing.
+
+## What works and what doesn't [#compare]
+
+We ran RaadKit on four versions of one demo shop. The numbers show how many orders were saved after one checkout. The right answer is always 1.
+
+| Protection | Reply lost | Request lost | Double click | Reload, retry |
+| --- | --- | --- | --- | --- |
+| None | 2 | 1 | 2 | 2 |
+| Turn off the button | 2 | 1 | 1 | 2 |
+| Key kept in memory | 1 | 1 | 1 | 2 |
+| Key that survives a reload | 1 | 1 | 1 | 1 |
+
+A key kept only in a variable disappears when the page reloads. The next try then gets a new key, and the server can't tell it's the same order.
+
+## In the browser [#browser]
+
+Keep the key in `sessionStorage`, and remove it only after the server confirms the order.
+
+```
+async function placeOrder(order) {
+  const key = sessionStorage.getItem('order-key') ?? crypto.randomUUID();
+  sessionStorage.setItem('order-key', key);
+
+  const response = await fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'idempotency-key': key },
+    body: JSON.stringify(order),
+  });
+  if (!response.ok) throw new Error('Order failed');
+
+  sessionStorage.removeItem('order-key');
+  return response.json();
+}
+```
+
+## On the server [#server]
+
+Let the database decide. Add a unique rule on the key, try to insert, then return whichever order has that key. This is PostgreSQL:
+
+```
+create table orders (
+  id integer primary key generated always as identity,
+  email text not null,
+  key text not null unique
+);
+
+insert into orders (email, key) values ($1, $2)
+on conflict (key) do nothing;
+
+select id from orders where key = $2;
+```
+
+In SQLite, write `id integer primary key` and use `?` for the values. Refuse a request that has no key.
+
+Don't look for the key first and insert after. Two requests that arrive together can both find nothing, and both get saved.
+
+## Test it [#test]
+
+[Install RaadKit](/docs#install), start your app with test data, and ask Claude Code:
+
+```
+/raadkit:simulate Test my checkout at http://localhost:3000.
+It uses only test data. Run all four scenarios.
+```
+
+We ran the SQLite version of this code through all four scenarios on 24 December 2026. Each one ran three times, and one order was saved every time.
+
+## What this doesn't solve [#limits]
+
+- **A new tab.** `sessionStorage` belongs to one tab. If the customer closes it after an error and orders again, that's a new key.
+- **A changed order.** If the customer edits the order after an error, make a new key. Otherwise the server returns the old order and the change is lost.
+- **Payments and emails.** The unique rule protects your own table. Send your payment provider its own idempotency key, if it accepts one, so the card isn't charged twice.

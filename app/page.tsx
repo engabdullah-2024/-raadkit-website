@@ -1,16 +1,18 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Dots } from '@/components/dots';
 import { CheckoutDemo } from '@/components/home/checkout-demo';
 import { CopyCommand } from '@/components/home/copy-command';
 import { SecurityReport } from '@/components/home/security-report';
 import { ThreeQuestions } from '@/components/home/three-questions';
+import { JsonLd } from '@/components/json-ld';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHead } from '@/components/ui/table';
+import { questions } from '@/lib/facts';
+import { pageMetadata } from '@/lib/pages';
 import { pluginCommands, setupCommand } from '@/lib/site';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export const metadata = pageMetadata('home');
 
 const columns = ['Reply lost', 'Request lost', 'Double click', 'Reload, retry'] as const;
 const results: { name: string; saved: (1 | 2)[] }[] = [
@@ -23,6 +25,7 @@ const results: { name: string; saved: (1 | 2)[] }[] = [
 export default function HomePage() {
   return (
     <main>
+      <JsonLd page="home" />
       <section className="wrap hero-top pb-[clamp(40px,4.6vw,60px)] text-center">
         <h1 className="heading-1">
           <span className="block">Order confirmed.</span> <span className="block">Twice.</span>
@@ -49,6 +52,11 @@ export default function HomePage() {
         <h2 className="heading-2 max-w-[15em]">Turning off the button is not enough.</h2>
         <p className="lead mt-[18px] max-w-[36em]">
           We ran four versions of one shop through four kinds of trouble. Each dot is an order the server kept after a single checkout.
+        </p>
+        <p className="mt-[18px]">
+          <Link href="/docs/duplicate-orders" className="link font-medium">
+            How to stop duplicate orders, with code
+          </Link>
         </p>
         <div className="mt-9">
           <Table className="min-w-[820px]">
@@ -104,6 +112,18 @@ export default function HomePage() {
       </section>
 
       <SecurityReport />
+
+      <section id="questions" className="wrap gap-section flex flex-wrap gap-x-[clamp(36px,5vw,72px)] gap-y-9">
+        <h2 className="heading-2 flex-[1_1_380px]">Common questions</h2>
+        <div className="min-w-0 flex-[1_1_440px] space-y-8">
+          {questions.map(({ title, text }) => (
+            <div key={title}>
+              <h3 className="mb-1.5 text-xl leading-[1.4] font-semibold tracking-[-0.025em]">{title}</h3>
+              <p className="max-w-[36em] text-pretty text-muted">{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section id="install" className="wrap pb-[clamp(56px,7vw,96px)] text-center">
         <h2 className="heading-2">Install it with one command.</h2>
