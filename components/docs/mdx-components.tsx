@@ -7,6 +7,7 @@ const cell = 'align-top pr-5 max-sm:pr-3 max-sm:text-[15px]';
 /** How Markdown in content/docs is drawn. */
 export const mdxComponents: MDXComponents = {
   Badge,
+  ul: (props) => <ul {...props} className="my-4 max-w-[38em] list-disc space-y-1.5 pl-5 text-soft marker:text-ink" />,
   table: (props) => <Table {...props} />,
   thead: (props) => <TableHeader {...props} />,
   tbody: (props) => <TableBody {...props} />,

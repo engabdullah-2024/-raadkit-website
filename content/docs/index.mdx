@@ -46,6 +46,15 @@ Claude reads your code to find the form, the request it sends, and a way to coun
 
 Every run saves a report in a `.raadkit` folder in your project. Git ignores it.
 
+## Known problem in 0.1.0 [#known-problem]
+
+Version 0.1.0 can show <Badge variant="pass">PASS</Badge> for an app that saves duplicates, in two cases:
+
+- Your page sends another request to the same address while it loads. This is common with GraphQL.
+- Your app tries again by itself a few seconds later, in the background.
+
+If your app does either, check the saved records yourself after the test. A <Badge variant="dark">FAIL</Badge> is still real. Version 0.1.1 fixes both cases and comes out next.
+
 ## The four scenarios [#scenarios]
 
 | Name | What happens | What it tells you |
