@@ -18,7 +18,7 @@ export function MainNav() {
             key={href}
             href={href}
             aria-current={current ? 'page' : undefined}
-            className={clsx('flex min-h-10 items-center rounded-[10px] px-3.5 hover:text-ink', current ? 'bg-surface font-medium text-ink' : 'text-muted')}
+            className={clsx('flex min-h-10 items-center rounded-[10px] px-3.5 hover:text-foreground', current ? 'bg-surface font-medium text-foreground' : 'text-muted')}
           >
             {label}
           </Link>

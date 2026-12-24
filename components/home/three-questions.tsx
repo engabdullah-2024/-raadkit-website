@@ -56,7 +56,7 @@ export function ThreeQuestions() {
             type="button"
             aria-pressed={i === active}
             onClick={() => setActive(i)}
-            className={cn('rounded-[14px] px-5 py-[18px] text-left leading-[1.5]', i === active ? 'bg-surface' : 'hover:bg-paper')}
+            className={cn('rounded-[14px] px-5 py-[18px] text-left leading-[1.5]', i === active ? 'bg-surface' : 'hover:bg-surface/50')}
           >
             <strong className="block text-[22px] font-semibold tracking-[-0.03em]">{title}</strong>
             <span className="text-muted">{text}</span>

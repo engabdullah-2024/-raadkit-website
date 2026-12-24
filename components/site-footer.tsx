@@ -22,7 +22,7 @@ export function SiteFooter() {
               <p className="font-medium">{group.title}</p>
               <ul className="mt-2">
                 {group.links.map(({ href, label }) => {
-                  const className = 'inline-flex min-h-9 items-center text-base text-muted hover:text-ink';
+                  const className = 'inline-flex min-h-9 items-center text-base text-muted hover:text-foreground';
                   return (
                     <li key={href}>
                       {href.startsWith('/') ? (
@@ -45,7 +45,7 @@ export function SiteFooter() {
       <div className="mt-14 flex flex-wrap justify-between gap-x-10 gap-y-2 text-[15px] text-muted">
         <p>
           Made in Mogadishu by{' '}
-          <a href={site.author.url} className="link text-ink">
+          <a href={site.author.url} className="link text-foreground">
             {site.author.name}
           </a>
         </p>

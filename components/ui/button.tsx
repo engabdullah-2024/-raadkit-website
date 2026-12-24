@@ -8,9 +8,9 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-ink text-paper hover:bg-soft',
-        secondary: 'bg-surface text-ink hover:bg-line',
-        plain: 'bg-white text-ink hover:bg-line',
+        default: 'bg-foreground text-background hover:bg-soft',
+        secondary: 'bg-surface text-foreground hover:bg-line',
+        plain: 'bg-background text-foreground hover:bg-line',
       },
       size: { sm: 'min-h-11 px-[18px] text-base', lg: 'min-h-[50px] px-6 text-[17px]' },
     },

@@ -50,11 +50,11 @@ export default function MobileMenuSheet({ open, onOpenChange, onClosed }: Props)
                 aria-current={current ? 'page' : undefined}
                 className={clsx(
                   'flex min-h-16 items-center justify-between text-[38px] leading-none font-semibold tracking-[-0.045em]',
-                  current ? 'text-ink' : 'text-muted',
+                  current ? 'text-foreground' : 'text-muted',
                 )}
               >
                 {label}
-                {current && <span aria-hidden="true" className="size-3 rounded-full bg-ink" />}
+                {current && <span aria-hidden="true" className="size-3 rounded-full bg-foreground" />}
               </Link>
             );
           })}

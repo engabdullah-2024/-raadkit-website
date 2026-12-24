@@ -14,7 +14,7 @@ function Links({ items }: { items: TOCItemType[] }) {
             key={url}
             href={url}
             aria-current={current ? 'location' : undefined}
-            className={clsx('flex min-h-10 items-center rounded-[10px] px-3.5', current ? 'bg-surface font-medium' : 'text-muted hover:text-ink')}
+            className={clsx('flex min-h-10 items-center rounded-[10px] px-3.5', current ? 'bg-surface font-medium' : 'text-muted hover:text-foreground')}
           >
             {title}
           </a>

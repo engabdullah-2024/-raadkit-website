@@ -72,7 +72,7 @@ export function CheckoutDemo() {
             }}
             className={cn(
               'min-h-11 rounded-[10px] px-[17px] text-base font-medium',
-              i === protection ? 'bg-surface text-ink' : 'text-muted hover:text-ink',
+              i === protection ? 'bg-surface text-foreground' : 'text-muted hover:text-foreground',
             )}
           >
             {label}
@@ -84,7 +84,7 @@ export function CheckoutDemo() {
         <div className="flex flex-wrap items-stretch gap-x-[clamp(36px,5.5vw,76px)] gap-y-10">
           <div className="flex max-w-[400px] min-w-0 flex-[1_1_270px] flex-col">
             <Lanes left="What the customer sees" />
-            <div className="flex min-h-[300px] flex-1 flex-col rounded-[14px] bg-white p-[26px] text-ink [&_:focus-visible]:outline-ink">
+            <div className="flex min-h-[300px] flex-1 flex-col rounded-[14px] bg-background p-[26px] text-foreground [&_:focus-visible]:outline-foreground">
               <div className="flex justify-between gap-3 font-medium">
                 <span>Coffee beans</span>
                 <span>1 kg</span>

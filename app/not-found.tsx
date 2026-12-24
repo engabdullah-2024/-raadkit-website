@@ -11,7 +11,7 @@ export default function NotFound() {
     <main className="wrap pt-[clamp(64px,8vw,112px)] pb-[clamp(56px,7vw,96px)] text-center">
       <div aria-hidden="true" className="flex h-[30px] items-center justify-center gap-4">
         {sizes.map((size, i) => (
-          <span key={size} className="rounded-full bg-ink" style={{ width: size, height: size, opacity: 1 - i * 0.12 }} />
+          <span key={size} className="rounded-full bg-foreground" style={{ width: size, height: size, opacity: 1 - i * 0.12 }} />
         ))}
       </div>
       <h1 className="heading-1 mt-9">The trail stops here.</h1>

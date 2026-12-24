@@ -45,7 +45,7 @@ function Run({ title, fixed }: { title: string; fixed: boolean }) {
 function Note({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex-[1_1_380px] text-soft [&_p]:max-w-[34em] [&_p+p]:mt-3.5">
-      <h2 className="mb-3 text-[26px] font-semibold tracking-[-0.03em] text-ink">{title}</h2>
+      <h2 className="mb-3 text-[26px] font-semibold tracking-[-0.03em] text-foreground">{title}</h2>
       {children}
     </div>
   );

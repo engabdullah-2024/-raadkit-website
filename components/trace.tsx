@@ -12,7 +12,7 @@ export function Lanes({ left = 'Browser', right }: { left?: string; right?: stri
 }
 
 export function TraceFrame({ children }: { children: ReactNode }) {
-  return <div className="mx-1.5 border-x-[1.5px] border-muted py-2.5 text-[15px]">{children}</div>;
+  return <div className="mx-1.5 border-x-[1.5px] border-rail py-2.5 text-[15px]">{children}</div>;
 }
 
 const lineProps = { stroke: 'currentColor', strokeWidth: 1.5, vectorEffect: 'non-scaling-stroke' } as const;
@@ -24,7 +24,7 @@ export function Arrow({ to, children }: { to: 'server' | 'browser'; children: Re
       <svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 size-full">
         <line x1={right ? 0 : 100} y1="5" x2={right ? 100 : 0} y2="45" {...lineProps} />
       </svg>
-      <span className="absolute top-1/2 left-1/2 -translate-1/2 bg-ink px-3 py-0.5 whitespace-nowrap">{children}</span>
+      <span className="absolute top-1/2 left-1/2 -translate-1/2 bg-stage px-3 py-0.5 whitespace-nowrap">{children}</span>
       <i
         aria-hidden="true"
         className={`absolute bottom-px size-2 border-t-[1.5px] border-r-[1.5px] border-paper ${right ? 'right-0.5 rotate-48' : 'left-0.5 -rotate-132'}`}
@@ -52,7 +52,7 @@ const dot: CSSProperties = { marginTop: -6.5 };
 export function ServerEvent({ children, saved = true }: { children: ReactNode; saved?: boolean }) {
   return (
     <div className="relative flex h-[42px] items-center justify-end pr-5 text-right font-medium">
-      <span aria-hidden="true" style={dot} className={`absolute top-1/2 right-[-7.5px] size-[13px] rounded-full border-2 border-paper ${saved ? 'bg-paper' : 'bg-ink'}`} />
+      <span aria-hidden="true" style={dot} className={`absolute top-1/2 right-[-7.5px] size-[13px] rounded-full border-2 border-paper ${saved ? 'bg-paper' : 'bg-stage'}`} />
       {children}
     </div>
   );
@@ -61,7 +61,7 @@ export function ServerEvent({ children, saved = true }: { children: ReactNode; s
 export function BrowserEvent({ children }: { children: ReactNode }) {
   return (
     <div className="relative flex h-[42px] items-center pl-5 text-mist">
-      <span aria-hidden="true" style={dot} className="absolute top-1/2 left-[-7.5px] size-[13px] rounded-full border-2 border-gray bg-ink" />
+      <span aria-hidden="true" style={dot} className="absolute top-1/2 left-[-7.5px] size-[13px] rounded-full border-2 border-gray bg-stage" />
       {children}
     </div>
   );

@@ -50,7 +50,7 @@ export default function AboutPage() {
             <p className="lead mt-4">
               Where connections are unreliable, a lost reply isn&apos;t a rare case. It&apos;s an ordinary day. So I test RaadKit on my own
               apps first, and the first real bug it caught was in{' '}
-              <Link href="/results" className="link whitespace-nowrap text-ink">
+              <Link href="/results" className="link whitespace-nowrap text-foreground">
                 a form of mine
               </Link>
               .
@@ -64,10 +64,10 @@ export default function AboutPage() {
 
           {/* White background and black shirt: the portrait has no frame, and stands on the box below. */}
           <div className="relative mx-auto w-[calc(100%-48px)] max-w-[420px] md:mx-0 md:mr-6 md:w-[44%] md:max-w-[520px] md:shrink-0 lg:mr-10">
-            <Image src={portrait} alt={`Portrait of ${site.author.name}`} sizes="(max-width: 767px) 420px, 520px" className="block h-auto w-full" />
+            <Image src={portrait} alt={`Portrait of ${site.author.name}`} sizes="(max-width: 767px) 420px, 520px" className="block h-auto w-full dark:rounded-t-[22px]" />
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 -bottom-px h-[14%] bg-linear-to-b from-transparent to-ink [clip-path:polygon(3%_0,97%_0,100%_100%,0_100%)]"
+              className="absolute inset-x-0 -bottom-px h-[14%] bg-linear-to-b from-transparent to-stage [clip-path:polygon(3%_0,97%_0,100%_100%,0_100%)]"
             />
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function AboutPage() {
           <p className="mt-[18px] text-muted">
             Tried it on a real app?
             <br />
-            <a href={site.issues} className="link font-medium text-ink">
+            <a href={site.issues} className="link font-medium text-foreground">
               Tell us what got in your way
             </a>
           </p>
@@ -100,7 +100,7 @@ export default function AboutPage() {
           {trail.map(({ size, done, title, text }) => (
             <li key={title} className="flex gap-6 pb-8 last:pb-0">
               <span aria-hidden="true" className="flex h-[31px] w-10 shrink-0 items-center justify-center">
-                <span className={`shrink-0 rounded-full border-ink ${done ? 'bg-ink' : ''}`} style={{ width: size, height: size, borderWidth: Math.round(size / 6.5) }} />
+                <span className={`shrink-0 rounded-full border-foreground ${done ? 'bg-foreground' : ''}`} style={{ width: size, height: size, borderWidth: Math.round(size / 6.5) }} />
               </span>
               <div>
                 <h3 className="text-xl leading-[1.55] font-semibold tracking-[-0.025em]">

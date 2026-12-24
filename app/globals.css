@@ -1,15 +1,23 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-*: initial;
-  --color-white: #ffffff;
-  --color-ink: #0a0a0b;
+  /* The same in both themes */
+  --color-black: #0a0a0b;
   --color-paper: #fafafa;
-  --color-lime: #c4f82a;
-  --color-surface: #f4f4f5;
-  --color-line: #e4e4e7;
   --color-mist: #d4d4d8;
   --color-gray: #a1a1aa;
+  --color-rail: #52525b;
+  --color-lime: #c4f82a;
+  /* Changed by .dark below */
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0b;
+  --color-stage: #0a0a0b;
+  --color-surface: #f4f4f5;
+  --color-line: #e4e4e7;
+  --color-dot: #d4d4d8;
   --color-muted: #52525b;
   --color-soft: #3f3f46;
   --font-sans: var(--font-geist), 'Helvetica Neue', Arial, sans-serif;
@@ -17,11 +25,21 @@
 }
 
 @layer base {
+  .dark {
+    --color-background: #0a0a0b;
+    --color-foreground: #fafafa;
+    --color-stage: #18181b;
+    --color-surface: #1c1c1f;
+    --color-line: #2a2a2e;
+    --color-dot: #52525b;
+    --color-muted: #a1a1aa;
+    --color-soft: #d4d4d8;
+  }
   html { scroll-behavior: smooth; scroll-padding-top: 100px; }
-  body { background: var(--color-white); color: var(--color-ink); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  body { background: var(--color-background); color: var(--color-foreground); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   button { cursor: pointer; }
   button:disabled { cursor: default; }
-  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--color-foreground); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
@@ -31,8 +49,8 @@
 @utility heading-1 { font-size: clamp(42px, 6.6vw, 88px); line-height: 1; letter-spacing: -0.05em; font-weight: 600; text-wrap: balance; }
 @utility heading-2 { font-size: clamp(30px, 3.7vw, 48px); line-height: 1.06; letter-spacing: -0.042em; font-weight: 600; text-wrap: balance; }
 @utility lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: var(--color-muted); text-wrap: pretty; }
-@utility link { text-decoration: underline; text-decoration-color: var(--color-gray); text-underline-offset: 4px; &:hover { text-decoration-color: var(--color-ink); } }
-@utility stage { background: var(--color-ink); color: var(--color-paper); border-radius: 22px; box-shadow: 0 40px 80px -48px rgb(10 10 11 / 0.55); padding: clamp(22px, 3.6vw, 48px); & :focus-visible { outline-color: var(--color-paper); } }
+@utility link { text-decoration: underline; text-decoration-color: var(--color-gray); text-underline-offset: 4px; &:hover { text-decoration-color: var(--color-foreground); } }
+@utility stage { background: var(--color-stage); color: var(--color-paper); border-radius: 22px; box-shadow: 0 40px 80px -48px rgb(10 10 11 / 0.55); padding: clamp(22px, 3.6vw, 48px); & :focus-visible { outline-color: var(--color-paper); } }
 
 /* A thin line appears under the header once the page has scrolled. */
 @supports (animation-timeline: scroll()) {
@@ -62,9 +80,9 @@
     & p { margin: 0 0 16px; max-width: 40em; color: var(--color-soft); text-wrap: pretty; }
     & pre { margin: 0 0 18px; padding: 18px 22px; background: var(--color-surface); border-radius: 14px; font: 400 15px/1.75 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     & pre code { font-size: inherit; }
-    & code { font-family: var(--font-mono); font-size: 0.93em; color: var(--color-ink); }
+    & code { font-family: var(--font-mono); font-size: 0.93em; color: var(--color-foreground); }
     & table + p { margin-top: 20px; }
-    & blockquote { box-sizing: content-box; max-width: 38em; padding-left: 20px; border-left: 3px solid var(--color-ink); }
+    & blockquote { box-sizing: content-box; max-width: 38em; padding-left: 20px; border-left: 3px solid var(--color-foreground); }
     & blockquote p { margin: 0; color: inherit; }
     & blockquote strong { font-weight: 600; }
   }

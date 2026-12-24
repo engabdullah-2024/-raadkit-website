@@ -17,12 +17,12 @@ export function SheetContent({ className, children, ...props }: ComponentProps<t
     <SheetPrimitive.Portal>
       <SheetPrimitive.Overlay
         data-slot="sheet-overlay"
-        className="sheet-overlay fixed inset-0 z-50 bg-ink/45"
+        className="sheet-overlay fixed inset-0 z-50 bg-black/50"
       />
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          'sheet-content fixed inset-y-2 right-2 z-50 flex w-[calc(100%-16px)] max-w-[400px] flex-col overflow-y-auto rounded-[22px] bg-white p-6 text-ink outline-none',
+          'sheet-content fixed inset-y-2 right-2 z-50 flex w-[calc(100%-16px)] max-w-[400px] flex-col overflow-y-auto rounded-[22px] border border-transparent bg-background dark:border-line p-6 text-foreground outline-none',
           className,
         )}
         {...props}
