@@ -5,6 +5,10 @@ export const questions = [
     text: 'RaadKit is a free, open-source plugin for Claude Code, with a command-line tool. It tests whether a web app saves the right number of records when the network fails or someone submits twice.',
   },
   {
+    title: 'How does it know a second order is a mistake?',
+    text: "It doesn't guess. RaadKit places one order, loses the reply, and makes the retry itself. Both requests are the same order, so two saved records are a bug.",
+  },
+  {
     title: 'What is an idempotency key?',
     text: "A unique label your page sends with an order. If the same label arrives again, the server returns the first order instead of saving a new one. It's the usual way to make a retry safe.",
   },

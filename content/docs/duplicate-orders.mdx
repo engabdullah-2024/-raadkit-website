@@ -28,6 +28,12 @@ We ran RaadKit on four versions of one demo shop. The numbers show how many orde
 
 A key kept only in a variable disappears when the page reloads. The next try then gets a new key, and the server can't tell it's the same order.
 
+## Don't block real second orders [#second-order]
+
+Some shops stop duplicates by refusing the same email or the same cart twice. That also refuses a customer who really wants to order again. We tried it: the shop saved one order out of two, and the screen still said "Order confirmed".
+
+A key avoids this. The browser removes it after a successful order, so the next order gets a new one and is saved. RaadKit doesn't test this case yet, so place the same order twice by hand and count two.
+
 ## In the browser [#browser]
 
 Keep the key in `sessionStorage`, and remove it only after the server confirms the order.
