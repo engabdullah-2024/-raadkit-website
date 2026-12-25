@@ -12,7 +12,7 @@ export function GET() {
 
 > ${intro}
 
-Latest version on npm: ${site.version}. Install: \`${setupCommand}\`. Needs Claude Code, Node.js 22.13 or later, and Chrome or Edge.
+Latest plugin version: ${site.version}. Install: \`${setupCommand}\`. Needs Claude Code, Node.js 22.13 or later, and Chrome or Edge.
 
 - RaadKit creates real records in the app it tests, so use it only with test data.
 - It opens only apps on the same computer. It can't test live or staging sites.
