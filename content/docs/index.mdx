@@ -31,7 +31,7 @@ Open Claude Code in your project and start your app with test data. Then ask in 
 It uses only test data. Run all four scenarios.
 ```
 
-Claude reads your code to find the form, the request it sends, and a way to count saved records. RaadKit then runs each scenario three times in a real browser.
+Claude reads your code to find the form, the request it sends, and a way to count saved records. RaadKit then runs each scenario three times in a real browser. After each try it keeps watching for 3 quiet seconds before it counts, so a retry in the background isn't missed.
 
 > **Before you say it's test data, check.** Look in your `.env` file. If the database or payment keys are live, the test will create real records in them.
 
@@ -46,14 +46,13 @@ Claude reads your code to find the form, the request it sends, and a way to coun
 
 Every run saves a report in a `.raadkit` folder in your project. Git ignores it.
 
-## Known problem in 0.1.0 [#known-problem]
+## If you used 0.1.0 [#known-problem]
 
-Version 0.1.0 can show <Badge variant="pass">PASS</Badge> for an app that saves duplicates, in two cases:
+Update, then run your important tests again. Version 0.1.0 could show <Badge variant="pass">PASS</Badge> for an app that saves duplicates, so newer versions don't accept its passes as proof. Your old scenario files still work.
 
-- Your page sends another request to the same address while it loads. This is common with GraphQL.
-- Your app tries again by itself a few seconds later, in the background.
-
-If your app does either, check the saved records yourself after the test. A <Badge variant="dark">FAIL</Badge> is still real. Version 0.1.1 fixes both cases and comes out next.
+```
+npx raadkit@latest update
+```
 
 ## The four scenarios [#scenarios]
 
@@ -115,6 +114,14 @@ Your form didn't save what was expected, even with no trouble added. Submit it b
 
 RaadKit never saw the request it was meant to disturb. Check the request's address in your code.
 
+### AMBIGUOUS_REQUEST
+
+One click sent several different requests, and RaadKit can't tell which one saves the data. Name the right one. With GraphQL, set `request.operation` in the scenario.
+
+### NEVER_QUIET
+
+Your page keeps sending requests to the same address, so the count may not be final. Name the request more exactly, as above.
+
 ### BROWSER_MISSING
 
 Install Chrome or Edge, then run the test again.
@@ -130,6 +137,8 @@ It doesn't test live or staging websites, and there is no setting to change that
 Your app needs an address that returns saved records, and the form must send its data without reloading the whole page.
 
 It doesn't check that a real second order is still accepted. An app that refuses every repeat can pass, so try that once by hand.
+
+If your app tries again after the 3 quiet seconds, RaadKit misses it. Set `settled.quietMs` higher in the scenario, for example 10000 for 10 seconds.
 
 It doesn't test many customers ordering at the same moment, and it can't see emails or messages your server sends.
 

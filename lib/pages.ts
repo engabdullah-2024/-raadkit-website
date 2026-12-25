@@ -49,7 +49,7 @@ export const pages = {
     description:
       'RaadKit is made in Mogadishu, Somalia by software engineer Eng Abdalla Ali. Read what the name means, what he promises, and what comes next.',
     summary: 'Who makes RaadKit, what he promises, and the roadmap.',
-    updated: '2026-12-24',
+    updated: '2026-12-25',
   },
 } as const;
 

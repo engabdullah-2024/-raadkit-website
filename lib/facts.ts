@@ -36,7 +36,7 @@ export const promises = [
 /** The dots grow along the trail, as they do in the logo. A filled dot is done. */
 export const trail = [
   { size: 13, done: true, title: 'First release', text: 'Version 0.1.0, on npm since 24 December 2026.' },
-  { size: 17, done: false, title: 'More careful results', text: 'Version 0.1.1 catches duplicates that 0.1.0 could miss. Built and tested, and out next.' },
+  { size: 17, done: true, title: 'More careful results', text: 'Version 0.1.1 catches duplicates that 0.1.0 could miss.' },
   { size: 22, done: false, title: 'Slow connections', text: 'The reply arrives, but long after someone gave up waiting.' },
   { size: 27, done: false, title: 'Being fully offline', text: 'The connection goes away in the middle of an order and comes back later.' },
   { size: 33, done: false, title: 'Logins that expire', text: 'The session ends while the form is still open.' },

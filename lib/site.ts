@@ -7,7 +7,7 @@ export const site = {
   socket: 'https://socket.dev/npm/package/raadkit',
   security: 'https://github.com/engabdullah-2024/raadkit/blob/main/SECURITY.md',
   author: { name: 'Eng Abdalla Ali', url: 'https://engabdalla.dev' },
-  version: '0.1.0',
+  version: '0.1.1',
 } as const;
 
 /** Both ways install the same plugin. */
