@@ -27,6 +27,13 @@ npx raadkit demo
 
 The plugin needs Claude Code, Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
 
+## RaadKit made the list
+
+awesome-ai-plugins collects plugins for AI coding tools. RaadKit was reviewed, approved and added on 26 December 2026.
+
+- See the list: https://github.com/hashgraph-online/awesome-ai-plugins
+- Read the approval: https://github.com/hashgraph-online/awesome-ai-plugins/pull/2211
+
 ## Turning off the button won't save you
 
 It stops a double click. It does nothing when the reply gets lost. We tested four versions of the same shop, and only one kept a single order every time.
@@ -55,8 +62,6 @@ AI is quick to say "done". So in RaadKit, Claude doesn't give the verdict. The c
 ## Security and transparency
 
 Independently scanned by Socket, a service that checks npm packages. RaadKit 0.1.0 scored 100 out of 100 in all five categories. Socket package scores for version 0.1.0, seen on 24 December 2026. They can change, so the live report is the one to trust: https://socket.dev/npm/package/raadkit
-
-Find RaadKit in the awesome-ai-plugins list: https://github.com/hashgraph-online/awesome-ai-plugins
 
 ## Common questions
 

@@ -32,11 +32,6 @@ export function SecurityReport() {
             Read what RaadKit can and can&apos;t protect
           </a>
         </p>
-        <p className="mt-2.5">
-          <a href={site.listing} className="link font-medium">
-            Find RaadKit in the awesome-ai-plugins list
-          </a>
-        </p>
       </div>
 
       <div className="min-w-0 flex-[1_1_440px]">

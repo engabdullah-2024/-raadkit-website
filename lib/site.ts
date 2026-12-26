@@ -7,6 +7,7 @@ export const site = {
   socket: 'https://socket.dev/npm/package/raadkit',
   security: 'https://github.com/engabdullah-2024/raadkit/blob/main/SECURITY.md',
   listing: 'https://github.com/hashgraph-online/awesome-ai-plugins',
+  approval: 'https://github.com/hashgraph-online/awesome-ai-plugins/pull/2211',
   author: { name: 'Eng Abdalla Ali', url: 'https://engabdalla.dev' },
   version: '0.1.1',
 } as const;

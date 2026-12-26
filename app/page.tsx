@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Dots } from '@/components/dots';
 import { CheckoutDemo } from '@/components/home/checkout-demo';
 import { CopyCommand } from '@/components/home/copy-command';
+import { Listed } from '@/components/home/listed';
 import { SecurityReport } from '@/components/home/security-report';
 import { ThreeQuestions } from '@/components/home/three-questions';
 import { JsonLd } from '@/components/json-ld';
@@ -27,6 +28,12 @@ export default function HomePage() {
     <main>
       <JsonLd page="home" />
       <section className="wrap hero-top pb-[clamp(30px,3.2vw,40px)] text-center">
+        <p className="mb-6">
+          <Link href="#listed" className="group inline-flex min-h-11 items-center gap-2.5 text-base font-medium">
+            <Badge variant="pass">New</Badge>
+            <span className="link group-hover:decoration-foreground">RaadKit is in awesome-ai-plugins</span>
+          </Link>
+        </p>
         <h1 className="heading-1">
           <span className="lg:block">Find the double order</span> <span className="lg:block">before your customer does.</span>
         </h1>
@@ -52,6 +59,8 @@ export default function HomePage() {
         </p>
         <CheckoutDemo />
       </section>
+
+      <Listed />
 
       <section className="wrap gap-section">
         <h2 className="heading-2 max-w-[15em]">Turning off the button won&apos;t save you.</h2>
