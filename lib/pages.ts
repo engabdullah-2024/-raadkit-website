@@ -13,7 +13,7 @@ export const pages = {
     description:
       'RaadKit is a free Claude Code plugin that tests your local web app for duplicate orders. It loses replies, retries and double-clicks, then counts what was saved.',
     summary: 'What RaadKit does, how to install it, and the common questions.',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
   },
   docs: {
     path: '/docs',
@@ -49,7 +49,7 @@ export const pages = {
     description:
       'RaadKit is made in Mogadishu, Somalia by software engineer Eng Abdalla Ali. Read what the name means, what he promises, and what comes next.',
     summary: 'Who makes RaadKit, what he promises, and the roadmap.',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
   },
 } as const;
 

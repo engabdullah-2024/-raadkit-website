@@ -56,6 +56,8 @@ AI is quick to say "done". So in RaadKit, Claude doesn't give the verdict. The c
 
 Independently scanned by Socket, a service that checks npm packages. RaadKit 0.1.0 scored 100 out of 100 in all five categories. Socket package scores for version 0.1.0, seen on 24 December 2026. They can change, so the live report is the one to trust: https://socket.dev/npm/package/raadkit
 
+Find RaadKit in the awesome-ai-plugins list: https://github.com/hashgraph-online/awesome-ai-plugins
+
 ## Common questions
 
 {{questions}}
