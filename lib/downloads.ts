@@ -1,14 +1,9 @@
+import { dotNumber } from './dot-number';
+
 /** Real numbers from npm. The site asks npm again every hour, so nobody has to edit them. */
 type Day = { day: string; downloads: number };
 
 const FIRST_DAY = '2026-12-23';
-
-/** The first day npm has a full count for the version, in UTC. */
-const releases = [
-  { version: '0.1.0', day: '2026-12-23' },
-  { version: '0.1.1', day: '2026-12-25' },
-  { version: '0.2.0', day: '2026-12-27' },
-];
 
 /** Read from npm on 27 December 2026. Shown only when npm cannot be reached. */
 const snapshot: Day[] = [
@@ -38,16 +33,20 @@ async function fromNpm(): Promise<Day[]> {
   }
 }
 
+const inWords = (day: string) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
 export async function getDownloads() {
   const days = await fromNpm();
-  let running = 0;
-  const totals = days.map(({ downloads }) => (running += downloads));
-  const last = days.at(-1)!.day;
+  const total = sum(days);
+  const last = days.at(-1)!;
+  const { perDot } = dotNumber(total);
   return {
-    total: running,
-    totals,
-    releases: releases.map(({ version, day }) => ({ version, index: days.findIndex((d) => d.day === day) })).filter(({ index }) => index >= 0),
-    note: `Counted by npm up to ${new Date(`${last}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. npm also counts scanners and mirrors, so this is downloads, not people.`,
+    total,
+    /** Downloads on the newest day that npm has counted. */
+    latest: last.downloads,
+    legend: `Every dot is ${perDot === 1 ? 'one download' : `${formatCount(perDot)} downloads`}. The green ones are from ${inWords(last.day)}, the newest day npm has counted.`,
+    note: 'npm also counts scanners and mirrors, so this is downloads, not people.',
   };
 }
 

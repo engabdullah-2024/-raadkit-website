@@ -62,9 +62,9 @@ export default function HomePage() {
         <CheckoutDemo />
       </section>
 
-      <Downloads />
-
       <Listed />
+
+      <Downloads />
 
       <section className="wrap gap-section">
         <h2 className="heading-2 max-w-[15em]">Turning off the button won&apos;t save you.</h2>

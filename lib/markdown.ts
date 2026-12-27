@@ -16,8 +16,8 @@ const slots: Record<string, string> = {
 };
 
 async function downloadText() {
-  const { total, note } = await getDownloads();
-  return `${formatCount(total)} downloads on npm\n\n${note} See it on npm: ${site.npm}`;
+  const { total, legend, note } = await getDownloads();
+  return `${formatCount(total)} downloads on npm\n\n${legend} ${note} See it on npm: ${site.npm}`;
 }
 
 async function written(name: 'home' | 'results' | 'about') {
