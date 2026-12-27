@@ -47,6 +47,12 @@ The numbers are orders saved from one checkout.
 | Key in memory | 1 | 1 | 1 | 2 | Fail |
 | Key that survives a reload | 1 | 1 | 1 | 1 | Pass |
 
+## Six more things that go wrong
+
+Version 0.2.0 tests what happens on a bad day. It also checks the message on the screen. If the order was saved and the customer sees an error, that's a fail.
+
+{{newTests}}
+
 ## Just ask Claude Code
 
 Type the question in your own words. RaadKit runs the test in a real browser, and Claude tells you what it found.
@@ -61,7 +67,15 @@ AI is quick to say "done". So in RaadKit, Claude doesn't give the verdict. The c
 
 ## Security and transparency
 
-Independently scanned by Socket, a service that checks npm packages. RaadKit 0.1.0 scored 100 out of 100 in all five categories. Socket package scores for version 0.1.0, seen on 24 December 2026. They can change, so the live report is the one to trust: https://socket.dev/npm/package/raadkit
+Independently scanned by Socket, a service that checks npm packages. Since version 0.1.1, RaadKit is built in public on GitHub, with a signature that shows where it came from.
+
+- Supply chain security: 80 out of 100
+- Vulnerability: 100 out of 100
+- Quality: 81 out of 100
+- Maintenance: 90 out of 100
+- License: 100 out of 100
+
+Socket package scores for version 0.1.1, seen on 27 December 2026. They can change, so the live report is the one to trust: https://socket.dev/npm/package/raadkit
 
 ## Common questions
 

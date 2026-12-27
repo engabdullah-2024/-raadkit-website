@@ -28,33 +28,37 @@ Open Claude Code in your project and start your app with test data. Then ask in 
 
 ```
 /raadkit:simulate Test my sign-up form at http://localhost:3000.
-It uses only test data. Run all four scenarios.
+It uses only test data. Run every scenario.
 ```
 
-Claude reads your code to find the form, the request it sends, and a way to count saved records. RaadKit then runs each scenario three times in a real browser. After each try it keeps watching for 3 quiet seconds before it counts, so a retry in the background isn't missed.
+Claude reads your code to find the form, the request it sends, and a way to count saved records. Before the first run, Claude Code shows a form that asks you to confirm test data. Claude can't answer it for you. RaadKit then runs each scenario three times in a real browser. After each try it keeps watching for 3 quiet seconds before it counts, so a retry in the background isn't missed.
 
-> **Before you say it's test data, check.** Look in your `.env` file. If the database or payment keys are live, the test will create real records in them.
+> **Before you say it's test data, check.** Look in your `.env` file. If the database or payment keys are live, the test will create real records in them. RaadKit stops when it recognises a live key, but it can't recognise them all.
 
 ## Read the result [#read-results]
 
 | You see | It means |
 | --- | --- |
-| <Badge variant="pass">PASS</Badge> | Your app stored the right number of records in this situation. |
-| <Badge variant="dark">FAIL</Badge> | It stored too many or too few. The report shows each request. |
+| <Badge variant="pass">PASS</Badge> | Your app stored the right number of records in this situation, and the screen told the truth. |
+| <Badge variant="dark">FAIL</Badge> | It stored too many or too few, or it showed an error for something it had saved. The report shows each request. |
 | <Badge>BLOCKED</Badge> | The form didn't work even without trouble, so nothing was decided. Fix that first. |
 | <Badge>UNVERIFIED</Badge> | The test couldn't reach an answer. This is not a pass. |
 
+A pass also has a confidence. It's high only when RaadKit has seen the count rise twice for two real orders. Low means the count might not be able to show a duplicate, so check it.
+
 Every run saves a report in a `.raadkit` folder in your project. Git ignores it.
 
-## If you used 0.1.0 [#known-problem]
+## If you used an older version [#known-problem]
 
-Update, then run your important tests again. Version 0.1.0 could show <Badge variant="pass">PASS</Badge> for an app that saves duplicates, so newer versions don't accept its passes as proof. Your old scenario files still work.
+Update, then run your important tests again. Version 0.1.0 could show <Badge variant="pass">PASS</Badge> for an app that saves duplicates, and 0.1.1 passed apps that showed an error for a saved order. Version 0.2.0 doesn't accept their passes as proof, so some of your apps may fail now. Your old scenario files still work.
 
 ```
 npx raadkit@latest update
 ```
 
-## The four scenarios [#scenarios]
+## The scenarios [#scenarios]
+
+Start with the first four, then add the ones that fit your app.
 
 | Name | What happens | What it tells you |
 | --- | --- | --- |
@@ -62,12 +66,20 @@ npx raadkit@latest update
 | `lost-request` | The request never reaches the server. The customer tries again. | Can they recover? |
 | `double-submit` | The customer double-clicks the button. | Is it saved once? |
 | `reload-and-retry` | The reply is lost. The customer reloads the page and submits again. | Does your protection survive a reload? |
+| `slow-response` | The reply takes 3 seconds. The customer clicks again. | Is waiting safe? |
+| `client-timeout` | The server saves, but the app gives up waiting. The customer tries again. | Is your timeout safe? |
+| `server-error` | The customer gets an error, and nothing was saved. They try again. | Can they still finish? |
+| `error-after-save` | The server saves, then answers with an error. The customer tries again. | Does a server error cause duplicates? |
+| `offline-reconnect` | The connection drops during the submit, then returns. | Is it sent once? |
+| `order-again` | Nothing goes wrong. The customer orders the same thing again on purpose. | Are both orders saved? |
+
+If your app never gives up waiting, `client-timeout` ends as <Badge>UNVERIFIED</Badge>. If one is the limit, such as one account per email, set `expect.second` to `refused` for `order-again`.
 
 ## Fix it properly [#fix]
 
 ```
 /raadkit:why Find the cause and fix it with the smallest change.
-Restart the server and run all four scenarios again.
+Restart the server and run every scenario again.
 ```
 
 A good fix has two halves. Your page gives each order its own key and keeps it until the order succeeds. Your server stores that key under a unique rule, so the same key can never save twice.
@@ -122,6 +134,14 @@ One click sent several different requests, and RaadKit can't tell which one save
 
 Your page keeps sending requests to the same address, so the count may not be final. Name the request more exactly, as above.
 
+### NOT_CONFIRMED
+
+The form about test data was closed or declined, so nothing ran. Ask again and answer it.
+
+### LIVE_SYSTEM
+
+RaadKit saw a live key in a `.env` file, or a reply from a hosting company such as Cloudflare or Vercel. Switch the app to test settings.
+
 ### BROWSER_MISSING
 
 Install Chrome or Edge, then run the test again.
@@ -134,9 +154,7 @@ RaadKit only tests apps on your own computer. Use an address such as `http://loc
 
 It doesn't test live or staging websites, and there is no setting to change that.
 
-Your app needs an address that returns saved records, and the form must send its data without reloading the whole page.
-
-It doesn't check that a real second order is still accepted. An app that refuses every repeat can pass, so try that once by hand.
+Your app needs an address that returns saved records, or a page that lists them. The form must send its data without reloading the whole page.
 
 If your app tries again after the 3 quiet seconds, RaadKit misses it. Set `settled.quietMs` higher in the scenario, for example 10000 for 10 seconds.
 

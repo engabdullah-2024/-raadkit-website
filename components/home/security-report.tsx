@@ -2,13 +2,13 @@ import { site } from '@/lib/site';
 
 /** Copied by hand from Socket's report. Update the version, date and scores together. */
 const report = {
-  version: '0.1.0',
-  date: '24 December 2026',
+  version: '0.1.1',
+  date: '27 December 2026',
   scores: [
-    { name: 'Supply chain security', score: 100 },
+    { name: 'Supply chain security', score: 80 },
     { name: 'Vulnerability', score: 100 },
-    { name: 'Quality', score: 100 },
-    { name: 'Maintenance', score: 100 },
+    { name: 'Quality', score: 81 },
+    { name: 'Maintenance', score: 90 },
     { name: 'License', score: 100 },
   ],
 };
@@ -19,8 +19,8 @@ export function SecurityReport() {
       <div className="flex-[1_1_380px]">
         <h2 className="heading-2">Security and transparency</h2>
         <p className="lead mt-[18px] max-w-[27em]">
-          Independently scanned by Socket, a service that checks npm packages. RaadKit {report.version} scored 100 out of 100 in all five
-          categories.
+          Independently scanned by Socket, a service that checks npm packages. Since version 0.1.1, RaadKit is built in public on
+          GitHub, with a signature that shows where it came from.
         </p>
         <p className="mt-6">
           <a href={site.socket} className="link font-medium">

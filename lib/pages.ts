@@ -13,7 +13,7 @@ export const pages = {
     description:
       'RaadKit is a free Claude Code plugin that tests your local web app for duplicate orders. It loses replies, retries and double-clicks, then counts what was saved.',
     summary: 'What RaadKit does, how to install it, and the common questions.',
-    updated: '2026-12-26',
+    updated: '2026-12-27',
   },
   docs: {
     path: '/docs',
@@ -21,8 +21,8 @@ export const pages = {
     title: 'Docs: install RaadKit and test your first form',
     description:
       'Install RaadKit in Claude Code, test a form on your own computer, and read the result: PASS, FAIL, BLOCKED or UNVERIFIED. Includes error fixes and known limits.',
-    summary: 'Install, first test, reading results, the four scenarios, error messages, and limits.',
-    updated: '2026-12-25',
+    summary: 'Install, first test, reading results, every scenario, error messages, and limits.',
+    updated: '2026-12-27',
   },
   duplicateOrders: {
     path: '/docs/duplicate-orders',
@@ -31,7 +31,7 @@ export const pages = {
     description:
       'Turning off the button only stops double clicks. Use an idempotency key that survives a reload and a unique rule in the database. Tested code for both halves.',
     summary: 'Guide with tested browser and SQL code: idempotency keys, a unique rule, and a comparison of four protections.',
-    updated: '2026-12-25',
+    updated: '2026-12-27',
   },
   results: {
     path: '/results',
@@ -49,7 +49,7 @@ export const pages = {
     description:
       'RaadKit is made in Mogadishu, Somalia by software engineer Eng Abdalla Ali. Read what the name means, what he promises, and what comes next.',
     summary: 'Who makes RaadKit, what he promises, and the roadmap.',
-    updated: '2026-12-26',
+    updated: '2026-12-27',
   },
 } as const;
 

@@ -32,7 +32,7 @@ A key kept only in a variable disappears when the page reloads. The next try the
 
 Some shops stop duplicates by refusing the same email or the same cart twice. That also refuses a customer who really wants to order again. We tried it: the shop saved one order out of two, and the screen still said "Order confirmed".
 
-A key avoids this. The browser removes it after a successful order, so the next order gets a new one and is saved. RaadKit doesn't test this case yet, so place the same order twice by hand and count two.
+A key avoids this. The browser removes it after a successful order, so the next order gets a new one and is saved. RaadKit's `order-again` scenario tests this: it places the same order twice on purpose and expects two.
 
 ## In the browser [#browser]
 
@@ -82,10 +82,10 @@ Don't look for the key first and insert after. Two requests that arrive together
 
 ```
 /raadkit:simulate Test my checkout at http://localhost:3000.
-It uses only test data. Run all four scenarios.
+It uses only test data. Run every scenario.
 ```
 
-We ran the SQLite version of this code through all four scenarios on 24 December 2026. Each one ran three times, and one order was saved every time.
+We ran the SQLite version of this code through the four scenarios of version 0.1.0 on 24 December 2026. Each one ran three times, and one order was saved every time.
 
 ## What this doesn't solve [#limits]
 

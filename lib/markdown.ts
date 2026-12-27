@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { promises, questions, trail } from '@/lib/facts';
+import { newTests, promises, questions, trail } from '@/lib/facts';
 import { absolute, pages, type PageKey } from '@/lib/pages';
 import { site } from '@/lib/site';
 import { source } from '@/lib/source';
@@ -9,6 +9,7 @@ const list = (items: readonly { title: string; text: string }[]) => items.map(({
 
 const slots: Record<string, string> = {
   questions: questions.map(({ title, text }) => `### ${title}\n\n${text}`).join('\n\n'),
+  newTests: list(newTests.map(({ title, text }) => ({ title: `${title}.`, text }))),
   promises: list(promises.map(({ title, text }) => ({ title: `${title}.`, text }))),
   trail: list(trail.map(({ title, text, done }) => ({ title: `${title} (${done ? 'done' : 'planned'}).`, text }))),
 };

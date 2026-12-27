@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/json-ld';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHead } from '@/components/ui/table';
-import { questions } from '@/lib/facts';
+import { newTests, questions } from '@/lib/facts';
 import { pageMetadata } from '@/lib/pages';
 import { demoCommand, pluginCommands, setupCommand } from '@/lib/site';
 
@@ -29,9 +29,9 @@ export default function HomePage() {
       <JsonLd page="home" />
       <section className="wrap hero-top pb-[clamp(30px,3.2vw,40px)] text-center">
         <p className="mb-6">
-          <Link href="#listed" className="group inline-flex min-h-11 items-center gap-2.5 text-base font-medium">
+          <Link href="#new" className="group inline-flex min-h-11 items-center gap-2.5 text-base font-medium">
             <Badge variant="pass">New</Badge>
-            <span className="link group-hover:decoration-foreground">RaadKit is in awesome-ai-plugins</span>
+            <span className="link group-hover:decoration-foreground">Version 0.2.0, with six more tests</span>
           </Link>
         </p>
         <h1 className="heading-1">
@@ -104,6 +104,29 @@ export default function HomePage() {
             </TableBody>
           </Table>
         </div>
+      </section>
+
+      <section id="new" className="wrap gap-section flex flex-wrap gap-x-[clamp(36px,5vw,72px)] gap-y-10">
+        <div className="flex-[1_1_380px]">
+          <h2 className="heading-2 max-w-[9em]">Six more things that go wrong.</h2>
+          <p className="lead mt-[18px] max-w-[27em]">
+            Version 0.2.0 tests what happens on a bad day. It also checks the message on the screen. If the order was saved and the customer
+            sees an error, that&apos;s a fail.
+          </p>
+          <p className="mt-6">
+            <Link href="/docs#scenarios" className="link font-medium">
+              See all the tests
+            </Link>
+          </p>
+        </div>
+        <dl className="min-w-0 flex-[1_1_440px]">
+          {newTests.map(({ title, text }) => (
+            <div key={title} className="border-b border-line py-[18px] first:pt-0">
+              <dt className="text-[19px] font-medium tracking-[-0.02em]">{title}</dt>
+              <dd className="mt-1 text-pretty text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="wrap gap-section">

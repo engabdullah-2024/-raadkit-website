@@ -9,7 +9,7 @@ export const site = {
   listing: 'https://github.com/hashgraph-online/awesome-ai-plugins',
   approval: 'https://github.com/hashgraph-online/awesome-ai-plugins/pull/2211',
   author: { name: 'Eng Abdalla Ali', url: 'https://engabdalla.dev' },
-  version: '0.1.1',
+  version: '0.2.0',
 } as const;
 
 /** Both ways install the same plugin. */
