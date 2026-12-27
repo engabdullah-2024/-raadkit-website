@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { formatCount, getDownloads } from '@/lib/downloads';
 import { newTests, promises, questions, trail } from '@/lib/facts';
 import { absolute, pages, type PageKey } from '@/lib/pages';
 import { site } from '@/lib/site';
@@ -14,10 +15,16 @@ const slots: Record<string, string> = {
   trail: list(trail.map(({ title, text, done }) => ({ title: `${title} (${done ? 'done' : 'planned'}).`, text }))),
 };
 
+async function downloadText() {
+  const { total, note } = await getDownloads();
+  return `${formatCount(total)} downloads on npm\n\n${note} See it on npm: ${site.npm}`;
+}
+
 async function written(name: 'home' | 'results' | 'about') {
   const text = await readFile(join(process.cwd(), 'content/pages', `${name}.md`), 'utf8');
+  const downloads = name === 'home' ? await downloadText() : undefined;
   return text.replace(/\{\{(\w+)\}\}/g, (_, slot: string) => {
-    const value = slots[slot];
+    const value = slot === 'downloads' ? downloads : slots[slot];
     if (value === undefined) throw new Error(`Unknown slot "${slot}" in content/pages/${name}.md`);
     return value;
   });

@@ -27,6 +27,8 @@ npx raadkit demo
 
 The plugin needs Claude Code, Node.js 22.13 or later, and Chrome or Edge. It creates real records in your app, so use test data.
 
+## {{downloads}}
+
 ## RaadKit made the list
 
 awesome-ai-plugins collects plugins for AI coding tools. RaadKit was reviewed, approved and added on 26 December 2026.

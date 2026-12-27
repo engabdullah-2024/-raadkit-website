@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Dots } from '@/components/dots';
 import { CheckoutDemo } from '@/components/home/checkout-demo';
 import { CopyCommand } from '@/components/home/copy-command';
+import { Downloads } from '@/components/home/downloads';
 import { Listed } from '@/components/home/listed';
 import { SecurityReport } from '@/components/home/security-report';
 import { ThreeQuestions } from '@/components/home/three-questions';
@@ -14,6 +15,7 @@ import { pageMetadata } from '@/lib/pages';
 import { demoCommand, pluginCommands, setupCommand } from '@/lib/site';
 
 export const metadata = pageMetadata('home');
+export const revalidate = 3600;
 
 const columns = ['Reply lost', 'Request lost', 'Double click', 'Reload, retry'] as const;
 const results: { name: string; saved: (1 | 2)[] }[] = [
@@ -59,6 +61,8 @@ export default function HomePage() {
         </p>
         <CheckoutDemo />
       </section>
+
+      <Downloads />
 
       <Listed />
 

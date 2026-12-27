@@ -2,6 +2,7 @@ import { pageMarkdown } from '@/lib/markdown';
 import { absolute, pages, type PageKey } from '@/lib/pages';
 
 export const dynamic = 'force-static';
+export const revalidate = 3600;
 
 export async function GET() {
   const parts = await Promise.all(
