@@ -3,12 +3,12 @@ import { Dots } from '@/components/dots';
 import { CheckoutDemo } from '@/components/home/checkout-demo';
 import { CopyCommand } from '@/components/home/copy-command';
 import { Downloads } from '@/components/home/downloads';
+import { Hero } from '@/components/home/hero';
 import { Listed } from '@/components/home/listed';
 import { SecurityReport } from '@/components/home/security-report';
 import { ThreeQuestions } from '@/components/home/three-questions';
 import { JsonLd } from '@/components/json-ld';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHead } from '@/components/ui/table';
 import { newTests, questions } from '@/lib/facts';
 import { pageMetadata } from '@/lib/pages';
@@ -29,34 +29,11 @@ export default function HomePage() {
   return (
     <main>
       <JsonLd page="home" />
-      <section className="wrap hero-top pb-[clamp(30px,3.2vw,40px)] text-center">
-        <p className="mb-6">
-          <Link href="#new" className="group inline-flex min-h-11 items-center gap-2.5 text-base font-medium">
-            <Badge variant="pass">New</Badge>
-            <span className="link group-hover:decoration-foreground">Version 0.2.0, with six more tests</span>
-          </Link>
-        </p>
-        <h1 className="heading-1">
-          <span className="lg:block">Find the double order</span> <span className="lg:block">before your customer does.</span>
-        </h1>
-        <p className="lead mx-auto mt-[26px] max-w-[33em]">
-          RaadKit is a free plugin for Claude Code. It cuts the connection right after your app saves an order, tries again the way a
-          customer would, and counts what got saved.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <Button asChild>
-            <Link href="#install">Install RaadKit</Link>
-          </Button>
-          <Button asChild variant="secondary">
-            <Link href="/docs">Read the docs</Link>
-          </Button>
-        </div>
-        <p className="mt-5 text-base text-muted">Open source. Runs on your own computer, never on a live site.</p>
-      </section>
+      <Hero />
 
-      <section id="demo" aria-label="Try the bug" className="wrap gap-section">
+      <section id="demo" aria-label="Try the bug" className="wrap gap-section pt-[clamp(56px,7vw,96px)]">
         <p className="mx-auto mb-7 max-w-[34em] text-center text-pretty text-soft">
-          Here&apos;s the bug. The shop saved the order, but the reply got lost, so the customer tried again. Pick a protection and see if it
+          Here’s the bug. The shop saved the order, but the reply got lost, so the customer tried again. Pick a protection and see if it
           helps.
         </p>
         <CheckoutDemo />
@@ -67,7 +44,7 @@ export default function HomePage() {
       <Downloads />
 
       <section className="wrap gap-section">
-        <h2 className="heading-2 max-w-[15em]">Turning off the button won&apos;t save you.</h2>
+        <h2 className="heading-2 max-w-[15em]">Turning off the button won’t save you.</h2>
         <p className="lead mt-[18px] max-w-[36em]">
           It stops a double click. It does nothing when the reply gets lost. We tested four versions of the same shop, and only one kept a
           single order every time. Each dot is an order saved from one checkout.
@@ -115,7 +92,7 @@ export default function HomePage() {
           <h2 className="heading-2 max-w-[9em]">Six more things that go wrong.</h2>
           <p className="lead mt-[18px] max-w-[27em]">
             Version 0.2.0 tests what happens on a bad day. It also checks the message on the screen. If the order was saved and the customer
-            sees an error, that&apos;s a fail.
+            sees an error, that’s a fail.
           </p>
           <p className="mt-6">
             <Link href="/docs#scenarios" className="link font-medium">
@@ -142,11 +119,11 @@ export default function HomePage() {
       </section>
 
       <section className="wrap gap-section flex flex-wrap gap-x-[clamp(36px,5vw,72px)] gap-y-6">
-        <h2 className="heading-2 flex-[1_1_380px]">Claude can&apos;t pass its own test.</h2>
+        <h2 className="heading-2 flex-[1_1_380px]">Claude can’t pass its own test.</h2>
         <div className="min-w-0 flex-[1_1_440px]">
           <p className="lead max-w-[32em]">
-            AI is quick to say &quot;done&quot;. So in RaadKit, Claude doesn&apos;t give the verdict. The code does. If Claude claims a pass
-            with no real run behind it, the claim is refused, and it has to run the test or say it doesn&apos;t know.
+            AI is quick to say “done”. So in RaadKit, Claude doesn’t give the verdict. The code does. If Claude claims a pass
+            with no real run behind it, the claim is refused, and it has to run the test or say it doesn’t know.
           </p>
           <p className="mt-[18px]">
             <Link href="/results" className="link font-medium">

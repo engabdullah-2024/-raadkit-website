@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 
 const labels = { idle: 'Copy', copied: 'Copied', failed: 'Select it' } as const;
 
-export function CopyCommand({ command }: { command: string }) {
+export function CopyCommand({ command, primary = false }: { command: string; primary?: boolean }) {
   const [status, setStatus] = useState<keyof typeof labels>('idle');
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function CopyCommand({ command }: { command: string }) {
   return (
     <div className="flex items-center justify-between gap-4 py-[7px]">
       <code className="min-w-0 font-mono text-base leading-[1.5] wrap-anywhere">{command}</code>
-      <Button variant="plain" size="sm" onClick={copy} className="min-w-[84px]">
+      <Button variant={primary ? 'default' : 'plain'} size="sm" onClick={copy} className="min-w-[84px]">
         <span aria-live="polite">{labels[status]}</span>
         <span className="sr-only"> {command}</span>
       </Button>

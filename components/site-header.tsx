@@ -22,7 +22,7 @@ export function SiteHeader() {
             <FaGithub aria-hidden="true" size={21} />
           </a>
           <ThemeToggle />
-          <Button asChild size="sm">
+          <Button asChild variant="secondary" size="sm">
             <Link href="/#install">Install</Link>
           </Button>
           <MobileNav />

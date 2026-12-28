@@ -4,7 +4,7 @@ const pages = ['/', '/docs', '/docs/duplicate-orders', '/results', '/about'];
 const problems = [];
 const entities = { amp: '&', lt: '<', gt: '>', quot: '"', '#x27': "'", '#39': "'", nbsp: ' ' };
 const decode = (s) => s.replace(/&(#?\w+);/g, (all, name) => entities[name] ?? all);
-const plain = (s) => s.replace(/[*`]/g, '').replace(/[\s\u00a0]+/g, '').toLowerCase();
+const plain = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[*`]/g, '').replace(/[\s\u00a0]+/g, '').toLowerCase();
 const get = async (path) => {
   const res = await fetch(base + path);
   if (res.status !== 200) problems.push(`${path}: status ${res.status}`);
