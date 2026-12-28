@@ -31,7 +31,7 @@ export function GET() {
       identifier: `urn:air:${host}:${name}:skill`,
       displayName: `RaadKit ${name}`,
       type: 'application/agent-skills+md',
-      url: `https://raw.githubusercontent.com/engabdullah-2024/raadkit/main/plugins/raadkit/skills/${name}/SKILL.md`,
+      url: `https://raw.githubusercontent.com/raadkit/raadkit/main/plugins/raadkit/skills/${name}/SKILL.md`,
       description: `${description} Needs the RaadKit plugin for Claude Code: ${site.url}/docs`,
       version: site.version,
       tags: ['testing', 'idempotency', 'claude-code'],

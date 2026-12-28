@@ -1,6 +1,6 @@
 # RaadKit website
 
-The website for [RaadKit](https://github.com/engabdullah-2024/raadkit), at [raadkit.engabdalla.dev](https://raadkit.engabdalla.dev).
+The website for [RaadKit](https://github.com/raadkit/raadkit), at [raadkit.engabdalla.dev](https://raadkit.engabdalla.dev).
 
 Built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, Fumadocs and Motion. Every page is static, and the fonts are part of the project, so building it needs no outside service and no environment variables.
 
